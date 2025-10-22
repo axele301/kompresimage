@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Image Compressor — Modern & Elegan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: {
+                50: '#eef2ff',
+                100: '#e0e7ff',
+                200: '#c7d2fe',
+                300: '#a5b4fc',
+                400: '#818cf8',
+                500: '#6366f1',
+                600: '#4f46e5',
+                700: '#4338ca',
+                800: '#3730a3',
+                900: '#312e81',
+              },
+            },
+            dropShadow: {
+              glow: '0 0 35px rgba(99, 102, 241, 0.35)'
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Smooth backdrop gradient */
+      body { background: radial-gradient(1200px 700px at 80% -10%, rgba(99,102,241,.15), transparent 70%),
+                           radial-gradient(900px 600px at -10% 20%, rgba(16,185,129,.12), transparent 60%),
+                           linear-gradient(180deg, #0f172a 0%, #0b1020 100%); }
+    </style>
+  </head>
+  <body class="min-h-screen text-slate-100 selection:bg-primary-500/50">
+    <header class="sticky top-0 z-10 backdrop-blur bg-slate-900/40 border-b border-white/10">
+      <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 text-primary-400 drop-shadow-glow">
+            <path d="M12 3a9 9 0 100 18 9 9 0 000-18zm-.75 4.5a.75.75 0 011.5 0v4.19l3.1 3.1a.75.75 0 01-1.06 1.06l-3.37-3.37A.75.75 0 0111.25 12V7.5z"/>
+          </svg>
+          <h1 class="text-lg font-semibold tracking-wide">Image Compressor</h1>
+        </div>
+        <a href="#" class="text-xs text-slate-300 hover:text-white transition">Modern • Elegan • Ringan</a>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-8">
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Upload + Controls -->
+        <div class="lg:col-span-1">
+          <div class="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
+            <h2 class="text-base font-medium mb-3">Unggah Gambar</h2>
+            <div id="dropzone" class="group relative border-2 border-dashed border-white/15 rounded-xl p-6 flex flex-col items-center justify-center text-center gap-3 hover:border-primary-400/60 transition cursor-pointer">
+              <input id="fileInput" type="file" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" />
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="w-10 h-10 text-slate-300 group-hover:text-primary-300 transition">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 118 0m1-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <div>
+                <p class="text-sm text-slate-300">Seret & letakkan gambar atau klik untuk pilih</p>
+                <p class="text-xs text-slate-400">PNG • JPG • JPEG • WEBP</p>
+              </div>
+            </div>
+
+            <div class="mt-5 space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <label class="block">
+                  <span class="text-xs text-slate-300">Lebar (px)</span>
+                  <input id="widthInput" type="number" min="1" class="mt-1 w-full rounded-lg bg-slate-800/70 border border-white/10 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="auto" />
+                </label>
+                <label class="block">
+                  <span class="text-xs text-slate-300">Tinggi (px)</span>
+                  <input id="heightInput" type="number" min="1" class="mt-1 w-full rounded-lg bg-slate-800/70 border border-white/10 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="auto" />
+                </label>
+              </div>
+              <label class="flex items-center gap-2 text-sm text-slate-300">
+                <input id="keepRatio" type="checkbox" class="rounded border-white/20 bg-slate-800" checked />
+                Pertahankan rasio aspek
+              </label>
+
+              <div class="grid grid-cols-2 gap-3">
+                <label class="block">
+                  <span class="text-xs text-slate-300">Format keluaran</span>
+                  <select id="formatSelect" class="mt-1 w-full rounded-lg bg-slate-800/70 border border-white/10 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    <option value="image/jpeg">JPEG</option>
+                    <option value="image/webp" selected>WEBP</option>
+                    <option value="image/png">PNG</option>
+                  </select>
+                </label>
+                <label class="block">
+                  <span class="text-xs text-slate-300">Kualitas (lossy)</span>
+                  <input id="qualityRange" type="range" min="0.1" max="1" step="0.01" value="0.8" class="mt-2 w-full" />
+                </label>
+              </div>
+
+              <label class="block">
+                <span class="text-xs text-slate-300">Target ukuran berkas (KB) — opsional</span>
+                <input id="targetSizeKB" type="number" min="1" class="mt-1 w-full rounded-lg bg-slate-800/70 border border-white/10 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="mis. 300" />
+                <p class="text-[11px] text-slate-400 mt-1">Jika diisi, kualitas akan dicari otomatis agar mendekati ukuran ini.</p>
+              </label>
+
+              <div class="flex items-center gap-3 pt-2">
+                <button id="compressBtn" class="flex-1 bg-primary-600 hover:bg-primary-500 active:bg-primary-700 transition text-white text-sm font-medium px-4 py-2 rounded-lg">
+                  Kompres Gambar
+                </button>
+                <button id="downloadBtn" disabled class="flex-1 bg-slate-700/70 text-white/70 text-sm font-medium px-4 py-2 rounded-lg border border-white/10 disabled:cursor-not-allowed">
+                  Unduh
+                </button>
+              </div>
+              <p id="status" class="text-xs text-slate-400"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div class="lg:col-span-2 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
+            <h3 class="text-sm font-medium mb-3">Asli</h3>
+            <div class="aspect-video rounded-lg bg-slate-800/60 border border-white/10 flex items-center justify-center overflow-hidden">
+              <img id="originalPreview" alt="Asli" class="max-h-full max-w-full" />
+            </div>
+            <div class="mt-3 text-xs text-slate-300" id="originalMeta"></div>
+          </div>
+          <div class="bg-slate-900/60 border border-white/10 rounded-2xl p-5">
+            <h3 class="text-sm font-medium mb-3">Hasil Kompresi</h3>
+            <div class="aspect-video rounded-lg bg-slate-800/60 border border-white/10 flex items-center justify-center overflow-hidden">
+              <img id="compressedPreview" alt="Hasil" class="max-h-full max-w-full" />
+            </div>
+            <div class="mt-3 text-xs text-slate-300" id="compressedMeta"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mx-auto max-w-6xl px-4 pb-10 pt-2 text-xs text-slate-400">
+      Dibuat dengan HTML, Tailwind, dan JavaScript — proses sepenuhnya di browser.
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
+
